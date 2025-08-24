@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نقاء للأنشطة المتعددة | Pure For Multi-Activities</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Animate CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --secondary-blue: #0a58ca;
+            --light-blue: #e8f2ff;
+            --dark-blue: #052c65;
+            --pure-white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #212529;
+        }
+        
+        body {
+            font-family: 'Tajawal', 'Roboto', sans-serif;
+            color: var(--text-dark);
+            padding-top: 80px;
+            transition: all 0.3s ease;
+            background-color: var(--pure-white);
+        }
+        
+        body[dir="ltr"] {
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 15px rgba(13, 110, 253, 0.15);
+            padding: 12px 0;
+            background-color: var(--pure-white) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand img {
+            height: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 12px;
+            position: relative;
+            color: var(--dark-blue);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            right: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(13, 110, 253, 0.8), rgba(13, 110, 253, 0.9)), url('https://images.unsplash.com/photo-1516387938699-a93567ec168e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--pure-white);
+            padding: 150px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.2;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 45px;
+            font-weight: 700;
+            color: var(--dark-blue);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--primary-blue);
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+        
+        body[dir="ltr"] .section-title::after {
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        .service-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(13, 110, 253, 0.12);
+            transition: all 0.4s ease;
+            height: 100%;
+            border: none;
+            background: var(--pure-white);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(13, 110, 253, 0.18);
+        }
+        
+        .service-icon {
+            font-size: 3.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+        }
+        
+        .about-img {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+        }
+        
+        .about-img:hover {
+            transform: scale(1.03);
+        }
+        
+        .stats-section {
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+            color: var(--pure-white);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: bottom;
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+        
+        .contact-info {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .contact-info li {
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-info i {
+            color: var(--primary-blue);
+            margin-left: 12px;
+            font-size: 1.3rem;
+            width: 28px;
+        }
+        
+        body[dir="ltr"] .contact-info i {
+            margin-left: 0;
+            margin-right: 12px;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-blue), var(--secondary-blue));
+            color: var(--pure-white);
+            padding: 70px 0 25px;
+        }
+        
+        .footer-links h5 {
+            position: relative;
+            margin-bottom: 28px;
+            padding-bottom: 12px;
+        }
+        
+        .footer-links h5::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-blue);
+            bottom: 0;
+            right: 0;
+            border-radius: 2px;
+        }
+        
+        body[dir="ltr"] .footer-links h5::after {
+            right: auto;
+            left: 0;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--pure-white);
+            padding-right: 8px;
+        }
+        
+        body[dir="ltr"] .footer-links a:hover {
+            padding-right: 0;
+            padding-left: 8px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 42px;
+            height: 42px;
+            line-height: 42px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            margin-left: 12px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        body[dir="ltr"] .social-icons a {
+            margin-left: 0;
+            margin-right: 12px;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-blue);
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        /* Language Switch */
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+        
+        .language-btn {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            border-radius: 25px;
+            padding: 6px 18px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .language-btn:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        }
+        
+        .language-btn i {
+            margin-left: 6px;
+        }
+        
+        body[dir="ltr"] .language-btn i {
+            margin-left: 0;
+            margin-right: 6px;
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 0;
+            background-color: var(--light-blue);
+        }
+        
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+            height: 250px;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(13, 110, 253, 0.85), transparent);
+            color: white;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s ease;
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s ease;
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s ease;
+        }
+        
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .navbar-brand img {
+                height: 42px;
+            }
+            
+            .hero-section {
+                padding: 100px 0;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            
+            .language-switcher {
+                margin-right: 0;
+                margin-top: 10px;
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBkNmVmZCI+PuS5geS7o+S6uuS6uuS5geS7oyDlj7Dkuojlm73lqJg8L3RleHQ+PC9zdmc+" alt="نقاء للأنشطة المتعددة" class="logo-ar">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzBkNmVmZCI+UHVyZSBGb3IgTXVsdGktQWN0aXZpdGllczwvdGV4dD48L3N2Zz4=" alt="Pure For Multi-Activities" class="logo-en" style="display: none;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home" data-key="home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery" data-key="gallery">معرض المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" data-key="about">عن الشركة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services" data-key="services">خدماتنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products" data-key="products">منتجاتنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact" data-key="contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item language-switcher">
+                        <button class="language-btn" id="languageToggle">
+                            <i class="fas fa-globe"></i>
+                            <span class="lang-text">English</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10 animate__animated animate__fadeInUp">
+                    <h1 class="display-4 fw-bold mb-4" data-key="heroTitle">نقاء للأنشطة المتعددة</h1>
+                    <p class="lead mb-4" data-key="heroDesc">الريادة في تقديم الحلول الطبية والتكنولوجية المتكاملة بجودة عالية وتكلفة تنافسية</p>
+                    <a href="#services" class="btn btn-light btn-lg me-2" data-key="ourServices">خدماتنا</a>
+                    <a href="#contact" class="btn btn-outline-light btn-lg" data-key="contactUs">اتصل بنا</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title text-center fade-in" data-key="galleryTitle">معرض مستهلكاتنا الطبية</h2>
+            <p class="text-center lead mb-5 fade-in" data-key="gallerySubtitle">نعرض لكم مجموعة من منتجاتنا الطبية عالية الجودة</p>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="gallery-item zoom-in">
+                        <img src="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="مستهلكات طبية">
+                        <div class="gallery-caption">
+                            <h5>أجهزة طبية متطورة</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item zoom-in">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="مواد تعقيم">
+                        <div class="gallery-caption">
+                            <h5>مواد التعقيم والتطهير</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item zoom-in">
+                        <img src="https://images.unsplash.com/photo-1591748121676-ff9f525dce78?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="معدات وقائية">
+                        <div class="gallery-caption">
+                            <h5>المعدات الوقائية الشخصية</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item zoom-in">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="أجهزة تشخيص">
+                        <div class="gallery-caption">
+                            <h5>أجهزة التشخيص الطبي</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item zoom-in">
+                        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="مستلزمات جراحية">
+                        <div class="gallery-caption">
+                            <h5>المستلزمات الجراحية</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item zoom-in">
+                        <img src="https://images.unsplash.com/photo-1579684385127-037e01b9c5dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="تقنيات طبية">
+                        <div class="gallery-caption">
+                            <h5>التقنيات الطبية الحديثة</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title fade-in" data-key="aboutTitle">عن شركة نقاء</h2>
+                    <p class="lead slide-in-left" data-key="aboutSubtitle">شركة رائدة في مجال الأنشطة المتعددة بمختلف مجالاتها</p>
+                    <p class="slide-in-left" data-key="aboutText1">تأسست شركة نقاء للأنشطة المتعددة بهدف تقديم حلول متكاملة في مجال المستهلكات الطبية والتكنولوجية، حيث نحرص على تقديم منتجات وخدمات عالية الجودة تلبي احتياجات عملائنا في مختلف القطاعات.</p>
+                    <p class="slide-in-left" data-key="aboutText2">نفتخر بفريق عمل متخصص وذو خبرة عالية في مجالات عمل الشركة، مما يمكننا من تقديم الحلول المبتكرة والخدمات المتميزة التي تساهم في نجاح عملائنا وتطورهم.</p>
+                    <div class="d-flex mt-4">
+                        <div class="me-4">
+                            <h4 class="text-primary slide-in-left" data-key="visionTitle">رؤيتنا</h4>
+                            <p class="slide-in-left" data-key="visionText">الريادة في تقديم الحلول المتكاملة في مجالات عملنا</p>
+                        </div>
+                        <div>
+                            <h4 class="text-primary slide-in-left" data-key="missionTitle">رسالتنا</h4>
+                            <p class="slide-in-left" data-key="missionText">توفير منتجات وخدمات عالية الجودة تلبي تطلعات عملائنا</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-img zoom-in">
+                        <img src="https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="عن الشركة" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center fade-in" data-key="servicesTitle">خدماتنا</h2>
+            <p class="text-center lead mb-5 fade-in" data-key="servicesSubtitle">نقدم مجموعة متنوعة من الخدمات والمنتجات في مختلف المجالات</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 border-0 fade-in">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-laptop-medical"></i>
+                            </div>
+                            <h4 class="card-title" data-key="service1Title">الحلول التكنولوجية الطبية</h4>
+                            <p class="card-text" data-key="service1Desc">تقديم أحدث الحلول التكنولوجية في المجال الطبي من أجهزة طبية متطورة وأنظمة إدارة المستشفيات والعيادات.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 border-0 fade-in">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-first-aid"></i>
+                            </div>
+                            <h4 class="card-title" data-key="service2Title">المستهلكات الطبية</h4>
+                            <p class="card-text" data-key="service2Desc">توفير كافة المستهلكات الطبية من مواد التعقيم والأدوات الطبية ذات الجودة العالية والمعايير الدولية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 border-0 fade-in">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <h4 class="card-title" data-key="service3Title">الحلول التقنية</h4>
+                            <p class="card-text" data-key="service3Desc">نقدم حلول تقنية متكاملة تشمل برامج الإدارة والتخزين السحابي وأنظمة الأمن السيبراني لحماية البيانات.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 border-0 fade-in">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h4 class="card-title" data-key="service4Title">الدعم الفني والاستشارات</h4>
+                            <p class="card-text" data-key="service4Desc">نوفر خدمات الدعم الفني والاستشارات المتخصصة في مجالات عملنا لضمان استمرارية العمل بكفاءة عالية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 border-0 fade-in">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-shipping-fast"></i>
+                            </div>
+                            <h4 class="card-title" data-key="service5Title">التوريد والتوزيع</h4>
+                            <p class="card-text" data-key="service5Desc">خدمات التوريد والتوزيع للمؤسسات الطبية والمراكز الصحية مع ضمان وصول المنتجات في الوقت المحدد.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card card h-100 border-0 fade-in">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h4 class="card-title" data-key="service6Title">الصيانة والدعم</h4>
+                            <p class="card-text" data-key="service6Desc">خدمات الصيانة الدورية والدعم الفني للأجهزة الطبية والأنظمة التقنية لضمان استمرارية العمل دون انقطاع.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4 mb-md-0">
+                    <div class="stat-number" data-count="150">0</div>
+                    <p data-key="stat1">عميل راضي</p>
+                </div>
+                <div class="col-md-3 col-6 mb-4 mb-md-0">
+                    <div class="stat-number" data-count="350">0</div>
+                    <p data-key="stat2">منتج متوفر</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-number" data-count="12">0</div>
+                    <p data-key="stat3">سنوات خبرة</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-number" data-count="98">0</div>
+                    <p data-key="stat4">%عملاء راضون</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center fade-in" data-key="contactTitle">اتصل بنا</h2>
+            <p class="text-center lead mb-5 fade-in" data-key="contactSubtitle">يسعدنا تواصلكم معنا لمعرفة المزيد عن خدماتنا ومنتجاتنا</p>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <form class="slide-in-left">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="الاسم الكامل" data-key="namePlaceholder">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" class="form-control" placeholder="البريد الإلكتروني" data-key="emailPlaceholder">
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="form-control" placeholder="الموضوع" data-key="subjectPlaceholder">
+                            </div>
+                            <div class="col-12">
+                                <textarea class="form-control" rows="5" placeholder="الرسالة" data-key="messagePlaceholder"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg" data-key="sendMessage">إرسال الرسالة</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100 slide-in-right">
+                        <div class="card-body p-4">
+                            <h4 class="card-title mb-4" data-key="contactInfo">معلومات التواصل</h4>
+                            <ul class="contact-info">
+                                <li><i class="fas fa-map-marker-alt"></i> <span data-key="address">العنوان: مدني - السودان</span></li>
+                                <li><i class="fas fa-phone"></i> <span data-key="phone">الهاتف: 00249912345678</span></li>
+                                <li><i class="fas fa-envelope"></i> <span data-key="email">البريد الإلكتروني: info@pure-activities.com</span></li>
+                                <li><i class="fas fa-clock"></i> <span data-key="workHours">أوقات العمل: من الأحد إلى الخميس، 8 صباحاً - 5 مساءً</span></li>
+                            </ul>
+                            <div class="mt-4">
+                                <h5 class="mb-3" data-key="followUs">تابعنا على</h5>
+                                <div class="social-icons">
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2ZmZiI+PuS5geS7o+S6uuS6uuS5geS7oyDlj7Dkuojlm73lqJg8L3RleHQ+PC9zdmc+" alt="نقاء للأنشطة المتعددة" class="mb-3 logo-ar" height="40">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwIiB5PSIzNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgZилsbD0iI2ZmZiI+UHVyZSBGb3IgTXVsdGktQWN0aXZpdGllczwvdGV4dD48L3N2Zz4=" alt="Pure For Multi-Activities" class="mb-3 logo-en" style="display: none;" height="40">
+                    <p data-key="footerDesc">شركة نقاء للأنشطة المتعددة تقدم حلولاً متكاملة في المجالات الطبية والتكنولوجية بجودة عالية وتكلفة تنافسية.</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0 footer-links">
+                    <h5 data-key="quickLinks">روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#home" data-key="home">الرئيسية</a></li>
+                        <li><a href="#gallery" data-key="gallery">معرض المنتجات</a></li>
+                        <li><a href="#about" data-key="about">عن الشركة</a></li>
+                        <li><a href="#services" data-key="services">خدماتنا</a></li>
+                        <li><a href="#contact" data-key="contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 mb-4 mb-md-0 footer-links">
+                    <h5 data-key="ourServices">خدماتنا</h5>
+                    <ul>
+                        <li><a href="#" data-key="service1Title">الحلول التكنولوجية الطبية</a></li>
+                        <li><a href="#" data-key="service2Title">المستهلكات الطبية</a></li>
+                        <li><a href="#" data-key="service3Title">الحلول التقنية</a></li>
+                        <li><a href="#" data-key="service4Title">الدعم الفني والاستشارات</a></li>
+                        <li><a href="#" data-key="service5Title">التوريد والتوزيع</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 footer-links">
+                    <h5 data-key="ourProducts">منتجاتنا</h5>
+                    <ul>
+                        <li><a href="#" data-key="product1">الأجهزة الطبية</a></li>
+                        <li><a href="#" data-key="product2">مواد التعقيم</a></li>
+                        <li><a href="#" data-key="product3">برامج الإدارة</a></li>
+                        <li><a href="#" data-key="product4">أنظمة الأمن السيبراني</a></li>
+                        <li><a href="#" data-key="product5">مستلزمات طبية</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="mt-4 mb-4" style="border-color: rgba(255,255,255,0.1)">
+            
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0" data-key="copyright">© 2025 شركة نقاء للأنشطة المتعددة. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0" data-key="designer">تصميم وتطوير: عزام كمال يحي آدم</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & jQuery JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // اللغة الافتراضية
+        let currentLang = 'ar';
+        
+        // ترجمة النصوص
+        const translations = {
+            'ar': {
+                'home': 'الرئيسية',
+                'gallery': 'معرض المنتجات',
+                'about': 'عن الشركة',
+                'services': 'خدماتنا',
+                'products': 'منتجاتنا',
+                'contact': 'اتصل بنا',
+                'heroTitle': 'نقاء للأنشطة المتعددة',
+                'heroDesc': 'الريادة في تقديم الحلول الطبية والتكنولوجية المتكاملة بجودة عالية وتكلفة تنافسية',
+                'ourServices': 'خدماتنا',
+                'contactUs': 'اتصل بنا',
+                'galleryTitle': 'معرض مستهلكاتنا الطبية',
+                'gallerySubtitle': 'نعرض لكم مجموعة من منتجاتنا الطبية عالية الجودة',
+                'aboutTitle': 'عن شركة نقاء',
+                'aboutSubtitle': 'شركة رائدة في مجال الأنشطة المتعددة بمختلف مجالاتها',
+                'aboutText1': 'تأسست شركة نقاء للأنشطة المتعددة بهدف تقديم حلول متكاملة في مجال المستهلكات الطبية والتكنولوجية، حيث نحرص على تقديم منتجات وخدمات عالية الجودة تلبي احتياجات عملائنا في مختلف القطاعات.',
+                'aboutText2': 'نفتخر بفريق عمل متخصص وذو خبرة عالية في مجالات عمل الشركة، مما يمكننا من تقديم الحلول المبتكرة والخدمات المتميزة التي تساهم في نجاح عملائنا وتطورهم.',
+                'visionTitle': 'رؤيتنا',
+                'visionText': 'الريادة في تقديم الحلول المتكاملة في مجالات عملنا',
+                'missionTitle': 'رسالتنا',
+                'missionText': 'توفير منتجات وخدمات عالية الجودة تلبي تطلعات عملائنا',
+                'servicesTitle': 'خدماتنا',
+                'servicesSubtitle': 'نقدم مجموعة متنوعة من الخدمات والمنتجات في مختلف المجالات',
+                'service1Title': 'الحلول التكنولوجية الطبية',
+                'service1Desc': 'تقديم أحدث الحلول التكنولوجية في المجال الطبي من أجهزة طبية متطورة وأنظمة إدارة المستشفيات والعيادات.',
+                'service2Title': 'المستهلكات الطبية',
+                'service2Desc': 'توفير كافة المستهلكات الطبية من مواد التعقيم والأدوات الطبية ذات الجودة العالية والمعايير الدولية.',
+                'service3Title': 'الحلول التقنية',
+                'service3Desc': 'نقدم حلول تقنية متكاملة تشمل برامج الإدارة والتخزين السحابي وأنظمة الأمن السيبراني لحماية البيانات.',
+                'service4Title': 'الدعم الفني والاستشارات',
+                'service4Desc': 'نوفر خدمات الدعم الفني والاستشارات المتخصصة في مجالات عملنا لضمان استمرارية العمل بكفاءة عالية.',
+                'service5Title': 'التوريد والتوزيع',
+                'service5Desc': 'خدمات التوريد والتوزيع للمؤسسات الطبية والمراكز الصحية مع ضمان وصول المنتجات في الوقت المحدد.',
+                'service6Title': 'الصيانة والدعم',
+                'service6Desc': 'خدمات الصيانة الدورية والدعم الفني للأجهزة الطبية والأنظمة التقنية لضمان استمرارية العمل دون انقطاع.',
+                'stat1': 'عميل راضي',
+                'stat2': 'منتج متوفر',
+                'stat3': 'سنوات خبرة',
+                'stat4': '%عملاء راضون',
+                'contactTitle': 'اتصل بنا',
+                'contactSubtitle': 'يسعدنا تواصلكم معنا لمعرفة المزيد عن خدماتنا ومنتجاتنا',
+                'namePlaceholder': 'الاسم الكامل',
+                'emailPlaceholder': 'البريد الإلكتروني',
+                'subjectPlaceholder': 'الموضوع',
+                'messagePlaceholder': 'الرسالة',
+                'sendMessage': 'إرسال الرسالة',
+                'contactInfo': 'معلومات التواصل',
+                'address': 'العنوان: مدني - السودان',
+                'phone': 'الهاتف: 00249912345678',
+                'email': 'البريد الإلكتروني: info@pure-activities.com',
+                'workHours': 'أوقات العمل: من الأحد إلى الخميس، 8 صباحاً - 5 مساءً',
+                'followUs': 'تابعنا على',
+                'footerDesc': 'شركة نقاء للأنشطة المتعددة تقدم حلولاً متكاملة في المجالات الطبية والتكنولوجية بجودة عالية وتكلفة تنافسية.',
+                'quickLinks': 'روابط سريعة',
+                'ourProducts': 'منتجاتنا',
+                'product1': 'الأجهزة الطبية',
+                'product2': 'مواد التعقيم',
+                'product3': 'برامج الإدارة',
+                'product4': 'أنظمة الأمن السيبراني',
+                'product5': 'مستلزمات طبية',
+                'copyright': '© 2025 شركة نقاء للأنشطة المتعددة. جميع الحقوق محفوظة.',
+                'designer': 'تصميم وتطوير: عزام كمال يحي آدم'
+            },
+            'en': {
+                'home': 'Home',
+                'gallery': 'Products Gallery',
+                'about': 'About Us',
+                'services': 'Our Services',
+                'products': 'Our Products',
+                'contact': 'Contact Us',
+                'heroTitle': 'Pure For Multi-Activities',
+                'heroDesc': 'Leading in providing integrated medical and technological solutions with high quality and competitive cost',
+                'ourServices': 'Our Services',
+                'contactUs': 'Contact Us',
+                'galleryTitle': 'Our Medical Products Gallery',
+                'gallerySubtitle': 'We show you a collection of our high-quality medical products',
+                'aboutTitle': 'About Pure',
+                'aboutSubtitle': 'A pioneering company in various fields of multi-activities',
+                'aboutText1': 'Pure For Multi-Activities was established to provide integrated solutions in the field of medical consumables and technology, where we are keen to provide high-quality products and services that meet the needs of our clients in various sectors.',
+                'aboutText2': 'We are proud of a specialized and highly experienced team in the company\'s fields of work, which enables us to provide innovative solutions and distinguished services that contribute to the success and development of our clients.',
+                'visionTitle': 'Our Vision',
+                'visionText': 'Leadership in providing integrated solutions in our fields of work',
+                'missionTitle': 'Our Mission',
+                'missionText': 'Providing high-quality products and services that meet our clients\' aspirations',
+                'servicesTitle': 'Our Services',
+                'servicesSubtitle': 'We offer a variety of services and products in different fields',
+                'service1Title': 'Medical Technological Solutions',
+                'service1Desc': 'Providing the latest technological solutions in the medical field, including advanced medical devices and hospital and clinic management systems.',
+                'service2Title': 'Medical Consumables',
+                'service2Desc': 'Providing all medical consumables, including sterilization materials and medical tools with high quality and international standards.',
+                'service3Title': 'Technical Solutions',
+                'service3Desc': 'We provide integrated technical solutions including management software, cloud storage, and cybersecurity systems to protect data.',
+                'service4Title': 'Technical Support and Consultations',
+                'service4Desc': 'We provide technical support services and specialized consultations in our fields of work to ensure business continuity with high efficiency.',
+                'service5Title': 'Supply and Distribution',
+                'service5Desc': 'Supply and distribution services for medical institutions and health centers with guaranteed delivery of products on time.',
+                'service6Title': 'Maintenance and Support',
+                'service6Desc': 'Periodic maintenance services and technical support for medical devices and technical systems to ensure uninterrupted work continuity.',
+                'stat1': 'Satisfied Clients',
+                'stat2': 'Available Products',
+                'stat3': 'Years of Experience',
+                'stat4': '%Satisfied Customers',
+                'contactTitle': 'Contact Us',
+                'contactSubtitle': 'We are happy to communicate with you to learn more about our services and products',
+                'namePlaceholder': 'Full Name',
+                'emailPlaceholder': 'Email Address',
+                'subjectPlaceholder': 'Subject',
+                'messagePlaceholder': 'Message',
+                'sendMessage': 'Send Message',
+                'contactInfo': 'Contact Information',
+                'address': 'Address: Madani - Sudan',
+                'phone': 'Phone: 00249912345678',
+                'email': 'Email: info@pure-activities.com',
+                'workHours': 'Working Hours: Sunday to Thursday, 8 AM - 5 PM',
+                'followUs': 'Follow Us',
+                'footerDesc': 'Pure For Multi-Activities provides integrated solutions in medical and technological fields with high quality and competitive cost.',
+                'quickLinks': 'Quick Links',
+                'ourProducts': 'Our Products',
+                'product1': 'Medical Devices',
+                'product2': 'Sterilization Materials',
+                'product3': 'Management Software',
+                'product4': 'Cybersecurity Systems',
+                'product5': 'Medical Supplies',
+                'copyright': '© 2025 Pure For Multi-Activities. All rights reserved.',
+                'designer': 'Designed & Developed by: Azzam Kamal Yahya Adam'
+            }
+        };
+
+        // تبديل اللغة
+        $('#languageToggle').click(function() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            changeLanguage(currentLang);
+            updateLanguageButton();
+        });
+
+        // تغيير اللغة
+        function changeLanguage(lang) {
+            // تغيير اتجاه الصفحة
+            if (lang === 'ar') {
+                $('html').attr('dir', 'rtl').attr('lang', 'ar');
+                $('.logo-ar').show();
+                $('.logo-en').hide();
+            } else {
+                $('html').attr('dir', 'ltr').attr('lang', 'en');
+                $('.logo-ar').hide();
+                $('.logo-en').show();
+            }
+            
+            // ترجمة النصوص
+            $('[data-key]').each(function() {
+                const key = $(this).data('key');
+                if (translations[lang][key]) {
+                    if ($(this).is('input[type="text"], input[type="email"], textarea')) {
+                        $(this).attr('placeholder', translations[lang][key]);
+                    } else {
+                        $(this).text(translations[lang][key]);
+                    }
+                }
+            });
+        }
+
+        // تحديث نص زر اللغة
+        function updateLanguageButton() {
+            const langText = currentLang === 'ar' ? 'English' : 'العربية';
+            $('.lang-text').text(langText);
+        }
+
+        // Navbar scroll effect
+        $(window).scroll(function() {
+            if ($(window).scrollTop() > 50) {
+                $('.navbar').addClass('shadow-lg');
+                $('.navbar-brand img').css('height', '40px');
+            } else {
+                $('.navbar').removeClass('shadow-lg');
+                $('.navbar-brand img').css('height', '50px');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        $('a[href*="#"]').on('click', function(e) {
+            e.preventDefault();
+            
+            $('html, body').animate(
+                {
+                    scrollTop: $($(this).attr('href')).offset().top - 80,
+                },
+                800,
+                'easeInOutCubic'
+            );
+        });
+        
+        // Counter animation
+        $(window).scroll(function() {
+            $('.stat-number').each(function() {
+                var position = $(this).offset().top;
+                var topOfWindow = $(window).scrollTop();
+                var endNumber = $(this).data('count');
+                
+                if (position < topOfWindow + 600) {
+                    $(this).prop('Counter', 0).animate({
+                        Counter: endNumber
+                    }, {
+                        duration: 2500,
+                        easing: 'swing',
+                        step: function(now) {
+                            $(this).text(Math.ceil(now));
+                        }
+                    });
+                    // Remove the event handler after animation
+                    $(this).off('scroll');
+                }
+            });
+        });
+        
+        // Scroll animations
+        function checkScroll() {
+            $('.fade-in, .slide-in-left, .slide-in-right, .zoom-in').each(function() {
+                var position = $(this).offset().top;
+                var topOfWindow = $(window).scrollTop();
+                
+                if (position < topOfWindow + $(window).height() - 100) {
+                    $(this).addClass('visible');
+                }
+            });
+        }
+        
+        // Initialize scroll animations
+        $(document).ready(function() {
+            checkScroll();
+            $(window).scroll(checkScroll);
+        });
+    </script>
+</body>
+</html>
